@@ -10,73 +10,71 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* User's Tropical Sunrise Theme */
-    /* Hex: FF9F1C, FFBF69, FFFFFF, CBF3F0, 2EC4B6 */
+    /* Signature Teal & Amber Dark Studio Theme */
+    /* Hex: #080d10, #2dd4bf, #f59e0b, #f1f5f9, #94a3b8 */
 
-    --background: 0 0% 100%;
-    --foreground: 174 62% 10%;
-    /* Derived Dark Teal for text contrast */
+    --background: 202 33% 5%;
+    --foreground: 210 40% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 174 62% 10%;
+    --card: 200 38% 8%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 174 62% 10%;
+    --popover: 202 35% 7%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 35 100% 55%;
-    /* FF9F1C */
-    --primary-foreground: 0 0% 100%;
+    --primary: 172 66% 50%;
+    /* #2dd4bf Teal */
+    --primary-foreground: 202 33% 5%;
 
-    --secondary: 174 62% 47%;
-    /* 2EC4B6 */
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 38 92% 50%;
+    /* #f59e0b Warm Amber */
+    --secondary-foreground: 202 33% 5%;
 
-    --muted: 176 67% 87%;
-    /* CBF3F0 */
-    --muted-foreground: 174 40% 40%;
+    --muted: 202 25% 13%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 34 100% 71%;
-    /* FFBF69 */
-    --accent-foreground: 174 62% 10%;
+    --accent: 38 92% 50%;
+    /* #f59e0b Warm Amber */
+    --accent-foreground: 202 33% 5%;
 
-    --destructive: 0 85% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 176 67% 80%;
-    --input: 176 67% 80%;
-    --ring: 35 100% 55%;
+    --border: 200 24% 20%;
+    --input: 200 24% 20%;
+    --ring: 172 66% 50%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 174 62% 10%;
-    --sidebar-primary: 35 100% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 176 67% 87%;
-    --sidebar-accent-foreground: 174 62% 10%;
-    --sidebar-border: 176 67% 80%;
-    --sidebar-ring: 35 100% 55%;
+    --sidebar-background: 202 33% 6%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 172 66% 50%;
+    --sidebar-primary-foreground: 202 33% 5%;
+    --sidebar-accent: 202 25% 13%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 200 24% 20%;
+    --sidebar-ring: 172 66% 50%;
 
-    --chart-1: 35 95% 55%;
-    --chart-2: 195 85% 50%;
-    --chart-3: 280 85% 60%;
+    --chart-1: 172 66% 50%;
+    --chart-2: 38 92% 50%;
+    --chart-3: 195 85% 50%;
     --chart-4: 145 70% 45%;
     --chart-5: 320 75% 55%;
 
-    --sidebar: 220 18% 10%;
+    --sidebar: 202 33% 6%;
 
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
     --font-serif: 'Crimson Pro', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
     --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.2);
-    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.3), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
-    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.3), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -1px hsl(0 0% 0% / 0.2);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -1px hsl(0 0% 0% / 0.2);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.4), 0 8px 10px -6px hsl(0 0% 0% / 0.3);
-    --shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.3);
+    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.25);
+    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.25);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.35), 0 2px 4px -1px hsl(0 0% 0% / 0.25);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.45), 0 4px 6px -1px hsl(0 0% 0% / 0.25);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.45), 0 8px 10px -6px hsl(0 0% 0% / 0.35);
+    --shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.55);
 
     --tracking-normal: 0em;
     --spacing: 0.25rem;
@@ -116,7 +114,130 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(10, 20, 26, 0.22) 100%);
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    border: 1px solid rgba(241, 245, 249, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 28px rgba(0, 0, 0, 0.24);
+  }
+
+  .glass-card-hover {
+    transition:
+      border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(45, 212, 191, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 8px 28px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(45, 212, 191, 0.1);
+  }
+
+  .glass-bar {
+    background: rgba(8, 13, 16, 0.42);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-color: rgba(241, 245, 249, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  @keyframes softPulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.88);
+    }
+  }
+
+  .pulse-dot {
+    animation: softPulse 2.2s ease-in-out infinite;
+  }
+
+  .showreel-cta {
+    background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 46%, #f59e0b 100%);
+    color: #080d10;
+    box-shadow:
+      0 0 26px rgba(45, 212, 191, 0.34),
+      0 0 18px rgba(245, 158, 11, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .showreel-cta:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+      0 0 34px rgba(45, 212, 191, 0.48),
+      0 0 24px rgba(245, 158, 11, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+
+  .showreel-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.42) 50%,
+      transparent 100%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    pointer-events: none;
+    animation: shimmerSweep 4.2s ease-in-out infinite;
+  }
+
+  @keyframes shimmerSweep {
+    0%, 58% {
+      transform: translateX(-160%) skewX(-18deg);
+    }
+    82%, 100% {
+      transform: translateX(340%) skewX(-18deg);
+    }
+  }
+
+  @keyframes playRipple {
+    0% {
+      transform: scale(1);
+      opacity: 0.65;
+    }
+    70%, 100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
+
+  .play-ripple {
+    animation: playRipple 2.4s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot,
+    .showreel-cta::after,
+    .play-ripple {
+      animation: none;
+    }
   }
 }

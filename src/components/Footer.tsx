@@ -1,4 +1,4 @@
-import { Linkedin, Instagram, Youtube, Mail, Twitter } from "lucide-react";
+import { Instagram, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -6,10 +6,8 @@ const Footer = () => {
   const quickLinks = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
-    { name: "Work", href: "#work" },
+    { name: "Portfolio", href: "#work" },
     { name: "Skills", href: "#skills" },
-    { name: "Contact", href: "#contact" },
-    { name: "Book a Call", href: "#booking" },
   ];
 
   const services = [
@@ -20,14 +18,12 @@ const Footer = () => {
     "Talking-head & Creator Content",
     "Compositing",
     "Platform Specific Optimization",
-    "Post Production Consultation",
+    "Visual Storytelling",
   ];
 
   const socialLinks = [
-    { icon: Linkedin, href: "https://linkedin.com/in/sahil-bhanushali-148564396", label: "LinkedIn" },
-    { icon: Instagram, href: "https://www.instagram.com/thats.bee.cut?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==", label: "Instagram" },
-    { icon: Twitter, href: "https://x.com/SahilB65552", label: "Twitter" },
-    { icon: Mail, href: "mailto:sahilbhanushalioff2011@gmail.com", label: "Email" },
+    { icon: Instagram, href: "https://www.instagram.com/as_bee_07?fqnt=NTllaHd2aXlxMWxo", label: "Instagram" },
+    { icon: Mail, href: "mailto:sahilbhanushali72005@gmail.com", label: "Email" },
   ];
 
   const scrollToSection = (href: string) => {
@@ -38,7 +34,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-card border-t border-border">
+    <footer className="glass-bar border-t">
       <div className="container mx-auto px-6 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
@@ -51,8 +47,8 @@ const Footer = () => {
               EDITOR<span className="text-primary">SB</span>
             </a>
             <p className="text-muted-foreground mt-4 leading-relaxed">
-              Professional video editing services that bring your vision to life
-              with cinematic quality and creative excellence.
+              Sahil Bhanushali’s video editing portfolio — exploring filmmaking,
+              visual storytelling, and the craft of post-production.
             </p>
             <div className="flex gap-3 mt-6">
               {socialLinks.map((social, index) => (
@@ -60,7 +56,7 @@ const Footer = () => {
                   key={index}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-12 h-12 bg-background border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all rounded-xl"
+                  className="w-12 h-12 glass-card glass-card-hover text-foreground flex items-center justify-center hover:text-primary rounded-xl"
                 >
                   <social.icon className="w-5 h-5" />
                 </a>
@@ -87,7 +83,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="text-foreground font-semibold mb-6">Services</h4>
+            <h4 className="text-foreground font-semibold mb-6">Skills</h4>
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
@@ -99,9 +95,9 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="text-foreground font-semibold mb-6">Get in Touch</h4>
+            <h4 className="text-foreground font-semibold mb-6">Contact Details</h4>
             <div className="space-y-3 text-muted-foreground">
-              <p>sahilbhanushalioff2011@gmail.com</p>
+              <a href="mailto:sahilbhanushali72005@gmail.com" className="block break-words hover:text-primary">sahilbhanushali72005@gmail.com</a>
               <p>+91 7506236961</p>
               <p>Mumbai, Maharashtra, India</p>
             </div>
@@ -115,9 +111,6 @@ const Footer = () => {
           <div className="flex gap-6 text-sm">
             <Link to="/privacypolicy" className="text-muted-foreground hover:text-primary transition-colors">
               Privacy Policy
-            </Link>
-            <Link to="/Termsandcondition" className="text-muted-foreground hover:text-primary transition-colors">
-              Terms of Service
             </Link>
           </div>
         </div>

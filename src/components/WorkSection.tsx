@@ -1,173 +1,106 @@
-import { useState, useRef } from "react";
-import { Play } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+﻿import { useState } from "react";
+import { motion } from "motion/react";
+import { Film, Play, Clapperboard, Shirt, Mic, Smartphone } from "lucide-react";
+import { portfolioCategories, type PortfolioVideo } from "@/data/portfolio";
+import VideoDialog from "./VideoDialog";
+import { Reveal } from "./ui/Reveal";
 
-const projects = [
-  {
-    id: 1,
-    title: "Commercial Color Grading",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980715/CG_ig_k4kdbq.mp4",
-    description: "High-end product commercial with cinematic color grading",
-  },
-  {
-    id: 2,
-    title: "Music Video Production",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980712/BTPT_ig_g7mgfs.mp4",
-    description: "Creative music video with dynamic transitions and effects",
-  },
-  {
-    id: 3,
-    title: "Motion Graphics Showcase",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980717/Car_Reel_TBC_fceqlq.mov",
-    description: "Motion graphics for a product presentation",
-  },
-  {
-    id: 4,
-    title: "Fashion Film",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980728/SB_Garment_23_lrgar0.mp4",
-    description: "Post production for a fashion brand commercial",
-  },
-  {
-    id: 5,
-    title: "Corporate Documentary",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980714/Dr_Asmi_Berry_sample_edit_zybewj.mp4",
-    description: "Corporate video with cinematic storytelling",
-  },
-  {
-    id: 6,
-    title: "Wedding Highlights",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980711/3D_timeline_l07fc3.mov",
-    description: "Wedding video with full post-production",
-  },
-  {
-    id: 7,
-    title: "Brand Story",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980717/Nataleh_2_BA_ig_mel6mk.mov",
-    description: "Compelling brand storytelling and visual narrative",
-  },
-  {
-    id: 8,
-    title: "Travel Vlog",
-    video: "https://res.cloudinary.com/dtebow3z5/video/upload/v1767980725/lv_0_20250627174011_kbcd4o.mp4",
-    description: "Fast-paced travel content with engaging transitions",
-  },
-  {
-    id: 9,
-    title: "Product Launch",
-    video: "https://drive.google.com/file/d/1aMl4OqkaAErYjSu6HWwPIRrduaUwKzBJ/view?usp=sharing",
-    description: "Launch video highlighting key product features",
-  },
-];
+const categoryIcons = { "talking-head": Mic, "reel-edits": Smartphone, "short-movies": Clapperboard, fashion: Shirt };
 
-const ProjectCard = ({
-  project,
-  onClick,
-}: {
-  project: (typeof projects)[0];
-  onClick: () => void;
-}) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const handleMouseEnter = () => {
-    if (videoRef.current) {
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((error) => {
-          // Auto-play was prevented, or user hovered out quickly
-          console.debug("Playback prevented:", error);
-        });
-      }
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  };
+const ProjectCard = ({ project }: { project: PortfolioVideo }) => {
+  const [thumbnailFailed, setThumbnailFailed] = useState(false);
 
   return (
-    <div
-      className="group relative overflow-hidden bg-card border border-border hover:border-primary transition-all duration-300 rounded-2xl cursor-pointer"
-      onClick={onClick}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      {/* Thumbnail (Video Teaser) */}
-      <div className="relative aspect-video overflow-hidden">
-        <video
-          ref={videoRef}
-          src={project.video}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          muted
-          loop
-          playsInline
-        />
-        <div className="absolute inset-0 bg-background/50 group-hover:bg-background/40 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-          <div className="w-16 h-16 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center backdrop-blur-sm shadow-lg transform scale-0 group-hover:scale-100 transition-transform duration-300">
-            <Play size={24} fill="currentColor" />
+    <VideoDialog video={project}>
+      <button
+        type="button"
+        aria-label={`Watch ${project.title}`}
+        className="group w-full overflow-hidden glass-card glass-card-hover rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080d10]"
+      >
+        <div className="relative aspect-video overflow-hidden bg-white/5">
+          <div className="absolute inset-0 flex items-center justify-center text-secondary" aria-hidden="true">
+            <Film size={36} />
+          </div>
+          {!thumbnailFailed && (
+            <img
+              src={`https://drive.google.com/thumbnail?id=${project.id}&sz=w640`}
+              alt=""
+              loading="lazy"
+              onError={() => setThumbnailFailed(true)}
+              className="relative h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+          )}
+          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_20px_rgba(45,212,191,0.35)] group-hover:scale-110 transition-transform">
+              <Play size={17} fill="currentColor" aria-hidden="true" />
+            </span>
           </div>
         </div>
-      </div>
-
-      {/* Info */}
-      <div className="p-6">
-        <span className="text-primary text-sm font-medium color-orange-500"></span>
-        <h3 className="text-xl font-semibold text-foreground mt-2 mb-2 color-orange-100">
-          {project.title}
-        </h3>
-        <p className="text-muted-foreground text-sm color-orange-100">
-          {project.description}
-        </p>
-      </div>
-    </div>
+        <div className="p-4">
+          <h3 className="text-sm font-semibold text-foreground leading-relaxed">{project.title}</h3>
+        </div>
+      </button>
+    </VideoDialog>
   );
 };
 
 const WorkSection = () => {
-  const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
+  const [activeCategory, setActiveCategory] = useState(portfolioCategories[0].id);
+  const category = portfolioCategories.find((item) => item.id === activeCategory)!;
 
   return (
-    <section id="work" className="py-24 bg-background">
+    <section id="work" className="py-24 bg-transparent">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="text-primary font-medium tracking-widest uppercase mb-4">
-            Portfolio
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-            Featured Work
-          </h2>
+        <Reveal className="text-center mb-12">
+          <p className="text-primary font-medium tracking-widest uppercase text-xs md:text-sm mb-4">Selected Work</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">Portfolio</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A showcase of my best video editing projects
+            Explore my work across talking-head videos, reels, short movies, and fashion.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onClick={() => setSelectedProject(project)}
-            />
-          ))}
-        </div>
+        <Reveal delay={0.08}>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10" role="group" aria-label="Portfolio categories">
+            {portfolioCategories.map((item) => {
+              const Icon = categoryIcons[item.id as keyof typeof categoryIcons];
+              const isActive = activeCategory === item.id;
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  aria-pressed={isActive}
+                  aria-controls="portfolio-projects"
+                  onClick={() => setActiveCategory(item.id)}
+                  className={`flex items-center justify-center gap-3 rounded-2xl px-4 py-5 text-sm font-medium glass-card glass-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#080d10] ${
+                    isActive
+                      ? "border-primary/70 bg-primary/15 text-foreground shadow-[0_0_22px_rgba(45,212,191,0.16)]"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Icon size={20} className={`shrink-0 ${isActive ? "text-primary" : "text-primary/80"}`} aria-hidden="true" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
 
-        {/* Video Modal */}
-        <Dialog open={!!selectedProject} onOpenChange={(open) => !open && setSelectedProject(null)}>
-          <DialogContent className="max-w-4xl p-0 overflow-hidden bg-black border-none ring-0">
-            {selectedProject && (
-              <div className="aspect-video w-full">
-                <video
-                  src={selectedProject.video}
-                  className="w-full h-full"
-                  controls
-                  autoPlay
-                />
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
+        <div id="portfolio-projects" aria-labelledby="portfolio-category-title">
+          <h3 id="portfolio-category-title" className="text-lg font-semibold text-foreground mb-5" aria-live="polite">
+            {category.label}
+          </h3>
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+          >
+            {category.videos.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

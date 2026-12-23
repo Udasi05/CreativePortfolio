@@ -8,84 +8,92 @@ import {
   Camera,
   Layers
 } from "lucide-react";
+import { Reveal } from "./ui/Reveal";
 
 const skills = [
   {
     icon: Palette,
-    title: "ShortForm & LongForm Video Editing",
-    description: "Seamless cutting, pacing, and storytelling to transform raw footage into compelling narratives",
+    title: "Video Editing",
+    description: "Short-form and long-form editing with clear pacing and structure.",
   },
   {
     icon: Film,
     title: "Color Grading",
-    description: "Expert color correction and grading to create the perfect mood and atmosphere for your footage",
+    description: "Color correction, shot matching, and consistent visual tone.",
   },
   {
     icon: Sparkles,
     title: "Motion Graphics",
-    description: "Eye-catching animations, titles, and visual elements that enhance your video content",
+    description: "Animated titles, typography, and supporting visual elements.",
   },
   {
     icon: Volume2,
     title: "Audio Cleanup & Sound Design",
-    description: "Professional audio mixing, sound effects, and music integration for immersive experiences",
+    description: "Dialogue cleanup, audio mixing, and music synchronization.",
   },
   {
     icon: Wand2,
-    title: "Talking-head & Creator Content",
-    description: "Creating engaging and interactive talking-head content for creators",
+    title: "Talking-head Editing",
+    description: "Dialogue-led edits with B-roll, captions, and smooth transitions.",
   },
   {
     icon: MonitorPlay,
     title: "Compositing",
-    description: "Multi-layer compositing and advanced masking for complex visual scenarios",
+    description: "Layering, masking, and integrating visual elements.",
   },
   {
     icon: Camera,
-    title: "Platform Specific Optimization",
-    description: "Optimizing videos for specific platforms like YouTube, Instagram, and TikTok",
+    title: "Video Formats & Export",
+    description: "Aspect ratios, captions, and export settings for different platforms.",
   },
   {
     icon: Layers,
-    title: "Post Production Consultation",
-    description: "Providing expert guidance and support to clients by sharing professional knowledge and experience in post-production.",
+    title: "Visual Storytelling",
+    description: "Shot selection and sequencing to build a clear narrative.",
   },
 ];
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-24 bg-card">
+    <section id="skills" className="py-24 bg-transparent">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="text-primary font-medium tracking-widest uppercase mb-4">
+        <Reveal className="text-center mb-16">
+          <p className="text-primary font-medium tracking-widest uppercase text-xs md:text-sm mb-4">
             Expertise
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
             Skills & Knowledge
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive skill set built over years of professional experience
-            in video production and post-production
+            Practical skills in video editing, storytelling, and post-production.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
-            <div
-              key={index}
-              className="bg-background p-6 border border-border hover:border-primary transition-all duration-300 group hover:-translate-y-1 rounded-[2rem]"
-            >
-              <div className="w-14 h-14 bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/40 transition-colors rounded-2xl">
-                <skill.icon className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-3">
-                {skill.title}
-              </h3>
-              <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                {skill.description}
-              </p>
-            </div>
-          ))}
+          {skills.map((skill, index) => {
+            const isAmber = index % 2 === 1;
+            return (
+              <Reveal key={skill.title} delay={Math.min(index * 0.05, 0.35)}>
+                <div className="glass-card glass-card-hover p-6 group hover:-translate-y-1 rounded-2xl h-full">
+                  <div
+                    className={`w-14 h-14 flex items-center justify-center mb-5 transition-colors rounded-2xl ${
+                      isAmber
+                        ? "bg-secondary/15 text-secondary group-hover:bg-secondary/25"
+                        : "bg-primary/15 text-primary group-hover:bg-primary/25"
+                    }`}
+                  >
+                    <skill.icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-3">
+                    {skill.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {skill.description}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

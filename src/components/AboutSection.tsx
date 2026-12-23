@@ -1,60 +1,51 @@
-import { Film, Award, Clock, Users } from "lucide-react";
-import { Analytics } from "@vercel/analytics/next"
+import { Film, Award } from "lucide-react";
+import { Reveal } from "./ui/Reveal";
+
 const stats = [
-  { icon: Film, value: "250+", label: "Projects Completed" },
-  { icon: Award, value: "5m+", label: "Total of views" },
-  { icon: Users, value: "30+", label: "Happy Clients" },
-  { icon: Clock, value: "24/7", label: "Availability" },
+  { icon: Film, value: "250+", label: "Projects Completed", accent: "text-primary" },
+  { icon: Award, value: "2+", label: "Years of Experience", accent: "text-secondary" },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 bg-card">
+    <section id="about" className="py-24 bg-transparent">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Text Content */}
-          <div>
-            <p className="text-primary font-medium tracking-widest uppercase mb-4">
-              About Me
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-              Passionate About Bringing Stories to Life
-            </h2>
-            <div className="space-y-4 text-muted-foreground">
-              <p>
-                With over a two years of experience in video editing, I specialize in
-                creating visually stunning content that resonates with audiences.
-                From corporate videos to cinematic productions, I bring technical
-                expertise and creative vision to every project.
+          <Reveal>
+            <div className="glass-card glass-card-hover rounded-3xl p-7 md:p-9">
+              <p className="text-primary font-medium tracking-widest uppercase text-xs md:text-sm mb-4">
+                About Me
               </p>
-              <p>
-                I’m a video editor who helps creators and brands turn raw footage into clean, high-retention
-                videos that actually hold attention.
-                My focus is simple: tighter pacing, stronger storytelling, and edits that keep viewers watching till
-                the end, not just “good-looking” videos.
-                I work primarily with talking-head content, reels, and long-form videos, adding motion graphics,
-                B-roll, sound design, and structure where most videos fall flat.
-                If your content feels dull, unstructured, or isn’t converting views into engagement, that’s exactly
-                the problem I fix.
-                No templates. No overediting. Just edits that serve the message and the platform.
-                If you want content that looks professional and performs, let’s talk.
-              </p>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Passionate About Bringing Stories to Life
+              </h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed">
+                <p>
+                  I’m Sahil Bhanushali, a video editor with over two years of experience
+                  and a passion for filmmaking. I enjoy exploring how visuals, pacing,
+                  and sound come together to tell a story. I’m a curious, adaptable
+                  learner who welcomes feedback and enjoys building new skills with
+                  every edit, from short films to everyday creative experiments.
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="bg-background p-8 border border-border hover:border-primary/50 transition-colors group rounded-2xl"
-              >
-                <stat.icon className="w-10 h-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                <p className="text-3xl font-bold text-foreground mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-muted-foreground">{stat.label}</p>
-              </div>
+              <Reveal key={stat.label} delay={0.1 + index * 0.1}>
+                <div className="glass-card glass-card-hover p-6 md:p-8 group rounded-2xl h-full">
+                  <stat.icon
+                    className={`w-10 h-10 ${stat.accent} mb-4 group-hover:scale-110 transition-transform`}
+                  />
+                  <p className="text-3xl font-bold text-foreground mb-1">
+                    {stat.value}
+                  </p>
+                  <p className="text-muted-foreground">{stat.label}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

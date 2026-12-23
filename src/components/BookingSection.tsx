@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Calendar, Video, CheckCircle2 } from "lucide-react";
-import { Analytics } from "@vercel/analytics/next"
+
 
 declare global {
   interface Window {

@@ -32,29 +32,28 @@ export const FloatingBadge = ({ icon, text, className, delay = 0 }: FloatingBadg
                 }
             }}
             whileHover={{
-                scale: 1.15,
-                rotate: -2,
-                boxShadow: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)"
+                scale: 1.08,
+                rotate: -1.5,
             }}
             className={cn(
-                "absolute flex items-center gap-3 bg-white dark:bg-card p-4 rounded-xl shadow-lg cursor-pointer z-20 border border-white/50 dark:border-border",
+                "absolute flex items-center gap-2.5 md:gap-3 glass-card glass-card-hover px-3.5 py-2.5 md:p-3.5 rounded-xl cursor-pointer z-20",
                 className
             )}
         >
             <motion.div
                 className="relative z-10"
-                whileHover={{ rotate: 15, scale: 1.2 }}
+                whileHover={{ rotate: 12, scale: 1.15 }}
             >
                 {icon}
             </motion.div>
-            <span className="font-semibold text-sm md:text-base text-card-foreground relative z-10">
+            <span className="font-semibold text-xs sm:text-sm md:text-base text-foreground whitespace-nowrap relative z-10">
                 {text}
             </span>
 
             {/* Shine effect on hover */}
             <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
                 <motion.div
-                    className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12"
+                    className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
                     whileHover={{ left: "200%" }}
                     transition={{ duration: 0.7, ease: "easeInOut" }}
                 />
